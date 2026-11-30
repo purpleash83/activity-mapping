@@ -9,6 +9,10 @@
 	
 	<!--Including leaflet in the application. Always load CSS file before JS file-->
 	
+	<!-- ========================
+    Leaflet styles
+    ========================= -->
+	
 	<link 
 		rel="stylesheet" 
 		href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
@@ -34,7 +38,11 @@
 </head>
 
 <body>
-
+	
+    <!-- ========================
+    Core JS libraries
+    ========================= -->
+	
 	<script 
 		src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
 		integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
@@ -54,10 +62,17 @@
         referrerpolicy="no-referrer">
 	</script>
 
+    <!-- ========================
+    User interface / controls / plugins
+    ========================= -->
+	<script src="https://cdn.jsdelivr.net/npm/leaflet-switch-basemap@1.0.6/src/L.switchBasemap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.styledlayercontrol@1.0.0/src/styledLayerControl.min.js"></script>
+
+	
 	<script src="cycles.js"></script>
 	<script src="walks.js"></script>
 	
-  	<!--Creating the map container and is always a <div>-->
+  	<!--Creating the map container--> 
   	<div id="map"></div>
 
  	<!--Script files goes at the bottom of the body section-->
