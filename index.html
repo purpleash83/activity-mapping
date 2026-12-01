@@ -35,6 +35,7 @@
 
 	<script src="cycles.js"></script>
 	<script src="walks.js"></script>
+	<script src="walks_Minch_Moore.js"></script>
 	
     <!-- ========================
     Core JS libraries
@@ -106,7 +107,7 @@
         marker.addTo(map);
 		
 		L.geoJson(cycles).addTo(map);
-		L.geoJson(walks).addTo(map);
+		L.geoJson(walks_Minch_Moore).addTo(map);
 		
 		// cycles style
 		const cyclesStyle = {
@@ -124,7 +125,7 @@
 		
 		// adding cycles and walks layers to the map
     	L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
-		L.geoJson(walks, { style: walksStyle }).addTo(map);
+		L.geoJson(walks_Minch_Moore, { style: walksStyle }).addTo(map);
 
 			
     	// get color depending on activity
