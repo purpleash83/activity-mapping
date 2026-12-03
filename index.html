@@ -123,8 +123,8 @@
 		};
 		
 		// adding cycles and walks layers to the map
-    	//L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
-		//L.geoJson(walks, { style: walksStyle }).addTo(map);
+    	L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
+		L.geoJson(walks, { style: walksStyle }).addTo(map);
 
         // Highlight style for mouseover
         //const highlightStyle = {
@@ -146,13 +146,13 @@
 
             // Highlight style for mouseover
             const highlightStyle = {
-                weight: 3,
+                weight: 5,
                 fillOpacity: 0.8
             };
 
             // Default style for mouseout
             const defaultStyle = {
-                weight: 1,
+                weight: 5,
                 fillOpacity: 0.5
             };
 		
