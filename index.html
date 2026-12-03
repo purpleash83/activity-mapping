@@ -140,13 +140,13 @@
 
 
 			L.geoJson(cycles, {style: cyclesStyle },
-					onEachFeature: function(feature, layer){
+					onEachFeature: function(feature, layer)){
 						layer.bindPopup(feature.properties.type):
 						layer.on('mouseover', function (e){
 							this.openPopup();
 						})
 					}					
-			).addTo(map);
+			.addTo(map);
 		
 			//layer.on('mouseover', function (e) {
 			//	this.openPopup();
