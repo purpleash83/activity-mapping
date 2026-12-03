@@ -139,14 +139,22 @@
             //};
 
 
-			L.geoJson(cycles, {style: cyclesStyle },
-					onEachFeature: function(feature, layer)){
-						layer.bindPopup(feature.properties.type):
-						layer.on('mouseover', function (e){
-							this.openPopup();
-						})
-					}					
-			.addTo(map);
+            // Popup style options
+            const customPopupOptions1 = {
+                className: "customPopupStyle1"
+            };
+
+            // Highlight style for mouseover
+            const highlightStyle = {
+                weight: 3,
+                fillOpacity: 0.8
+            };
+
+            // Default style for mouseout
+            const defaultStyle = {
+                weight: 1,
+                fillOpacity: 0.5
+            };
 		
 			//layer.on('mouseover', function (e) {
 			//	this.openPopup();
