@@ -155,6 +155,16 @@
                 weight: 5,
                 fillOpacity: 0.5
             };
+		            // Handle mouseover
+            function handleMouseOver(e) {
+                e.target.setStyle(highlightStyle);
+            }
+
+            // Handle mouseout
+            function handleMouseOut(e) {
+                e.target.setStyle(defaultStyle);
+            }
+
 		
 			//layer.on('mouseover', function (e) {
 			//	this.openPopup();
