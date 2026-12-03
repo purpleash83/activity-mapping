@@ -123,44 +123,36 @@
 		};
 		
 		// adding cycles and walks layers to the map
-    	L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
-		L.geoJson(walks, { style: walksStyle }).addTo(map);
+    	//L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
+		//L.geoJson(walks, { style: walksStyle }).addTo(map);
 
-			
-    	// get color depending on activity
-    	//function getColor(d) {
-      		//return d == hiking ? '#F4420B' :
-        		  // d == cycling ? '#F4420B' :
-				   //d == mountain_biking ? '#F4420B';
-    	//}
+        // Highlight style for mouseover
+        //const highlightStyle = {
+        //	weight: 3,
+        //	fillOpacity: 0.8
+        //};
 
-    	// styling function for the layer, color depends on feature.properties.type property
-    	//function style(feature) {
-      		//return {
-        		//color: getColor(feature.properties.type),
-        		//weight: 4,
-        		//opacity: 1
-      		//};
-    	//}
+            // Default style for mouseout
+           // const defaultStyle = {
+          //      weight: 1,
+           //     fillOpacity: 0.5
+            //};
+
+
+			L.geoJson(cycles, {style: cyclesStyle },
+					onEachFeature: function(feature, layer){
+						layer.bindPopup(feature.properties.type):
+						layer.on('mouseover', function (e){
+							this.openPopup();
+						})
+					}
+					
+			}).addTo(map);
 		
-    	//L.geoJson(cycles, {style: style}).addTo(map);
-    	//L.geoJson(walks, {style: style}).addTo(map);
+			//layer.on('mouseover', function (e) {
+			//	this.openPopup();
 		
-		// styling function for cycles layer
-    	//function style(feature) {
-	    //return {
-        	//color: "#F54927",
-        	//weight: 4,
-        	//opacity: 1
-      		//}
-    	//};
-
-
-
-        // Panes for map layer ordering
-        //map.createPane("cyclesPane");
 		
-
     	// =========================
         // Basemap switcher
         // =========================
@@ -177,16 +169,61 @@
                 name: "OpenTopoMap"    
             }
             ];
-            
-		//const basemaps = {
-  		//	'OpenStreetMap': openStreetMap,
-  		//	'OpenTopoMap': openTopoMap
-		//};
 
         new L.basemapsSwitcher(basemaps, {
             position: "topright"
         }).addTo(map);
-            
+
+		    // =========================
+            // Legend
+            // =========================
+
+            //const circleDefaults = {
+            //    type: "circle",
+            //    radius: 6,
+            //    weight: 2,
+            //    fillOpacity: 0.5
+            //};
+
+            //const legendItems = [
+             //   {
+             //       label: "Positive Tested Affected Holdings",
+             //       ...circleDefaults,
+              //      color: "#FF0000",
+              //      fillColor: "#FF0000"
+              //  },
+              //  {
+               //     label: "Positive Tested Contiguous Holdings",
+               //     ...circleDefaults,
+               //     color: "#636363",
+               //     fillColor: "#FF7043"
+               // },
+               // {
+               //     label: "Area Office",
+              //      ...circleDefaults,
+               //     color: "#343434",
+              //      fillColor: "#037DFF"
+              //  },
+               // {
+                //    label: "Area Office Boundary",
+                 //   type: "polyline",
+                 //   color: "#1A1A2E",
+                //    weight: 2
+              //  },
+              //  {
+               //     label: "Bluetongue Restricted Zone",
+               //     type: "polyline",
+               //     color: "Purple",
+               //     weight: 3
+               // },
+            //];
+
+            //L.control.Legend({
+            //    position: "bottomright",
+            //    collapsed: false,
+            //    legends: legendItems
+            //}).addTo(map);
+		
   	</script>
 
 </body>
