@@ -126,6 +126,25 @@
     	L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
 		L.geoJson(walks, { style: walksStyle }).addTo(map);
 
+		// Adding interaction - highlight feature when hovered over
+		function highlightFeature(e) {
+			const layer = e.target;
+
+			layer.setStyle({
+				weight: 5,
+				color: '#666',
+				dashArray: '',
+				fillOpacity: 0.7
+			});
+
+			layer.bringToFront();
+		}
+
+		function resetHighlight(e) {
+			geojson.resetStyle(e.target);
+		}
+
+		
         // Highlight style for mouseover
         //const highlightStyle = {
         //	weight: 3,
@@ -137,34 +156,6 @@
           //      weight: 1,
            //     fillOpacity: 0.5
             //};
-
-
-            // Popup style options
-            const customPopupOptions1 = {
-                className: "customPopupStyle1"
-            };
-
-            // Highlight style for mouseover
-            const highlightStyle = {
-                weight: 5,
-                fillOpacity: 0.8
-            };
-
-            // Default style for mouseout
-            const defaultStyle = {
-                weight: 5,
-                fillOpacity: 0.5
-            };
-		            // Handle mouseover
-            function handleMouseOver(e) {
-                e.target.setStyle(highlightStyle);
-            }
-
-            // Handle mouseout
-            function handleMouseOut(e) {
-                e.target.setStyle(defaultStyle);
-            }
-
 		
 			//layer.on('mouseover', function (e) {
 			//	this.openPopup();
