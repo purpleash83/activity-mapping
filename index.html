@@ -158,8 +158,15 @@
             fillOpacity: 0.5
         };
 		
-		layer.on('mouseover', function (e) {
-			this.openPopup();
+        // Handle mouseover
+        function handleMouseOver(e) {
+            e.target.setStyle(highlightStyle);
+        }
+
+        // Handle mouseout
+        function handleMouseOut(e) {
+            e.target.setStyle(defaultStyle);
+        }
 		
 		
     	// =========================
