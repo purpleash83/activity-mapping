@@ -127,39 +127,39 @@
 		L.geoJson(walks, { style: walksStyle }).addTo(map);
 
 		// Adding interaction - highlight feature when hovered over
-		polyLine.on('mouseover', function(e) {
-    		var layer = e.target;
+		//polyLine.on('mouseover', function(e) {
+    		//var layer = e.target;
 
-			layer.setStyle({
-				weight: 5,
-				color: '#666',
-				dashArray: '',
-				fillOpacity: 0.7
-			});
+			//layer.setStyle({
+				//weight: 5,
+				//color: '#666',
+				//dashArray: '',
+				//fillOpacity: 0.7
+			//});
 
-			layer.bringToFront();
-		}
+			//layer.bringToFront();
+		//}
 		
 		// Reset the layer style to its default state
-		function resetHighlight(e) {
-			geojson.resetStyle(e.target);
-		}
+		//function resetHighlight(e) {
+		//	geojson.resetStyle(e.target);
+		//}
 
 		
         // Highlight style for mouseover
-        //const highlightStyle = {
-        //	weight: 3,
-        //	fillOpacity: 0.8
-        //};
+        const highlightStyle = {
+        	weight: 3,
+        	fillOpacity: 0.8
+        };
 
-            // Default style for mouseout
-           // const defaultStyle = {
-          //      weight: 1,
-           //     fillOpacity: 0.5
-            //};
+        // Default style for mouseout
+        const defaultStyle = {
+             weight: 1,
+            fillOpacity: 0.5
+        };
 		
-			//layer.on('mouseover', function (e) {
-			//	this.openPopup();
+		layer.on('mouseover', function (e) {
+			this.openPopup();
 		
 		
     	// =========================
