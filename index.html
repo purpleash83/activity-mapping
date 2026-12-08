@@ -17,13 +17,13 @@
     Leaflet plugin styles
     ========================= -->
         
-    //<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css" />
-    //<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
-    //<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-search@4.0.0/dist/leaflet-search.src.min.css" />
-    //<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easyprint@2.1.9/libs/leaflet.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-search@4.0.0/dist/leaflet-search.src.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easyprint@2.1.9/libs/leaflet.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-switch-basemap@1.0.6/src/L.switchBasemap.min.css" />
-    //<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.styledlayercontrol@1.0.0/css/styledLayerControl.min.css" />
-    //<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gnatih/leaflet.legend@1.0.1/src/leaflet.legend.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.styledlayercontrol@1.0.0/css/styledLayerControl.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gnatih/leaflet.legend@1.0.1/src/leaflet.legend.min.css" />
 		
 	<style>
 		#map {position: absolute; top: 0; bottom: 0; left: 0; right: 0;}
@@ -127,23 +127,23 @@
 		L.geoJson(walks, { style: walksStyle }).addTo(map);
 
 		// Adding interaction - highlight feature when hovered over
-		//polyLine.on('mouseover', function(e) {
-    		//var layer = e.target;
+		polyLine.on('mouseover', function(e) {
+    		var layer = e.target;
 
-			//layer.setStyle({
-			//	weight: 5,
-			//	color: '#666',
-			//	dashArray: '',
-			//	fillOpacity: 0.7
-		//	});
+			layer.setStyle({
+				weight: 5,
+				color: '#666',
+				dashArray: '',
+				fillOpacity: 0.7
+			});
 
-		//	layer.bringToFront();
-		//}
+			layer.bringToFront();
+		}
 		
 		// Reset the layer style to its default state
-		//function resetHighlight(e) {
-		//	geojson.resetStyle(e.target);
-		//}
+		function resetHighlight(e) {
+			geojson.resetStyle(e.target);
+		}
 
 		
         // Highlight style for mouseover
