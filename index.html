@@ -8,7 +8,9 @@
   	
 	<title>Activity Mapping | Leaflet | EPSG:</title>
 	
-	<!--Including leaflet in the application. Always load CSS file before JS file-->
+    <!-- ========================
+    Leaflet styles
+    ========================= -->
 	
   	<link rel="stylesheet" href="leaflet/leaflet.css" />
 
@@ -90,7 +92,7 @@
     ========================= -->
 	
 	<script src="https://cdn.jsdelivr.net/npm/leaflet-switch-basemap@1.0.6/src/L.switchBasemap.min.js"></script>
-   <script src="https://cdn.jsdelivr.net/npm/leaflet.styledlayercontrol@1.0.0/src/styledLayerControl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.styledlayercontrol@1.0.0/src/styledLayerControl.min.js"></script>
 
 
 
@@ -166,6 +168,11 @@
     	L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
 		L.geoJson(walks, { style: walksStyle }).addTo(map);
 
+
+//         Look at https://leafletjs.com/examples/choropleth/
+
+
+		
 		// Adding interaction - highlight feature when hovered over
 		//polyLine.on('mouseover', function(e) {
     		//var layer = e.target;
@@ -193,13 +200,15 @@
         // Highlight style for mouseover
         const highlightStyle = {
         	weight: 7,
-        	fillOpacity: 1
+			color: '#666',
+			opacity: 1
         };
 
         // Default style for mouseout
         const defaultStyle = {
-             weight: 4,
-            fillOpacity: 1
+            weight: 4,
+			color: '#666',
+        	opacity: 1
         };
 		
         // Handle mouseover
