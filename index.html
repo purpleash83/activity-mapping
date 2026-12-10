@@ -145,6 +145,10 @@
 		//	geojson.resetStyle(e.target);
 		//}
 
+		// Popup style options
+        const customPopupOptions1 = {
+            className: "customPopupStyle1"
+        };
 		
         // Highlight style for mouseover
         const highlightStyle = {
@@ -167,6 +171,29 @@
         function handleMouseOut(e) {
             e.target.setStyle(defaultStyle);
         }
+
+        // Bind popup and event listeners to each feature
+        function onActivityMappingFeature(feature, layer) {
+            // Build HTML content for popup    
+            const props = feature.properties;
+            const popupContent = `
+                <b>Activity type: </b> ${props.type}<br>
+                <b>Test Results: Positive </b> <hr>
+            `;
+
+            // Bind popup with sytling
+            layer.bindPopup(popupContent, {
+                className: "customPopupStyle1",
+                maxWidth: 400
+            });
+
+            // Bind event listeners
+            layer.on("mouseover", handleMouseOver);
+            layer.on("mouseout", handleMouseOut);
+                
+        }
+
+
 		
 		
     	// =========================
