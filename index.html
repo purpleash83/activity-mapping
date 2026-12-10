@@ -72,20 +72,31 @@
   	<!--Creating the map container--> 
   	<div id="map"></div>
 
- 	<!--Script files goes at the bottom of the body section-->
+    // =========================
+    // Map initialisation
+    // =========================
+
+    const map = L.map("map", mapOptions);
+
  	<script>
     	var map = L.map('map', {
       		center: [55.64574450163974, -3.1371999102424577],
       		zoom: 15
     	});
 
-    	// adding openStreetMap basemap
+        // =========================
+        // openStreetMap basemap
+        // =========================
+		
     	var openStreetMap = L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', {
      		attribution: '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
     	});
     	openStreetMap.addTo(map);
 
-		// adding OpenTopoMap basemap
+        // =========================
+        // OpenTopoMap basemap
+        // =========================
+		
 		var openTopoMap = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
 				attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="http://viewfinderpanoramas.org">SRTM</a> | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
 		});
@@ -171,22 +182,22 @@
         function handleMouseOut(e) {
             e.target.setStyle(defaultStyle);
         }
-
+		
         // Bind popup and event listeners to each feature
         function onActivityMappingFeature(feature, layer) {
-            // Build HTML content for popup    
+            // Bind popup with sytling  
             const props = feature.properties;
-            const popupContent = `
+            layer.bindPopup(
+				 `
                 <b>Activity name: </b> ${props.name}<br>
-                <b>Activity type: </b> ${props.type}<br><hr>
-				<b>Date: </b> ${props.date}<br><hr>
-            `;
-
-            // Bind popup with sytling
-            layer.bindPopup(popupContent, {
-                className: "customPopupStyle1",
-                maxWidth: 400
-            });
+                <b>Activity type: </b> ${props.type}<br>
+				<b>Date: </b> ${props.date}<br>
+            	`
+				{
+                	className: "customPopupStyle1",
+                	maxWidth: 400
+				}
+			);
 
             // Bind event listeners
             layer.on("mouseover", handleMouseOver);
