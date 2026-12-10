@@ -177,8 +177,9 @@
             // Build HTML content for popup    
             const props = feature.properties;
             const popupContent = `
-                <b>Activity type: </b> ${props.type}<br>
-                <b>Test Results: Positive </b> <hr>
+                <b>Activity name: </b> ${props.name}<br>
+                <b>Activity type: </b> ${props.type}<br><hr>
+				<b>Date: </b> ${props.date}<br><hr>
             `;
 
             // Bind popup with sytling
