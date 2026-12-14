@@ -136,11 +136,11 @@
 		// Get colour depending on the activity type
     	function getColor(d) {
       		return d == cycling ? '#F4420B' :
-        		d == hiking ? '#F5B027';
+        		   d == hiking ? '#F5B027';
    		 }
 
     	// Styling function for the activity layer, color depends on feature.properties.type property
-    	function style(feature) {
+    	function cyclesStyle(feature) {
       		return {
         		color: getColor(feature.properties.type),
         		weight: 4,
@@ -184,8 +184,6 @@
       layer.setStyle({
         weight: 7,
         color: '#666',
-        dashArray: '',
-
       });
 
       layer.bringToFront();
