@@ -128,7 +128,7 @@
 	    //add a marker for the Glentress (coordinates: 55.64574450163974, -3.1371999102424577)
     	var marker = new L.marker([55.64574450163974, -3.1371999102424577]);
 			marker.bindTooltip("<b>Glentress</b>", { });
-        marker.addTo(map);
+        	marker.addTo(map);
 		
 		L.geoJson(cycles).addTo(map);
 		L.geoJson(walks).addTo(map);
@@ -186,9 +186,9 @@
 
 
     // Zoom to the extent of the GeoJSON layer
-    function zoomToFeature(e) {
-    	map.fitBounds(e.target.getBounds());
-    }
+    //function zoomToFeature(e) {
+   //	map.fitBounds(e.target.getBounds());
+    //}
 
 
 
