@@ -51,6 +51,7 @@
 
 	<script src="cycles.js"></script>
 	<script src="walks.js"></script>
+	<script src="activities.js"></script>
 	
     <!-- ========================
     Core JS libraries
@@ -114,7 +115,7 @@
 		});
 		openTopoMap.addTo(map);
 
-		// satellite basemap
+		// Satellite basemap
 		//var Stadia_AlidadeSatellite = L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_satellite/{z}/{x}/{y}{r}.{ext}', {
 			//minZoom: 0,
 			//maxZoom: 20,
@@ -123,31 +124,52 @@
 		//});
 		//Stadia_AlidadeSatellite.addTo(map);
 
-	    //add a marker for the Glentress (coordinates: 55.64574450163974, -3.1371999102424577)
+	    //Add a marker for the Glentress (coordinates: 55.64574450163974, -3.1371999102424577)
     	var marker = new L.marker([55.64574450163974, -3.1371999102424577]);
 			marker.bindTooltip("<b>Glentress</b>", { });
         	marker.addTo(map);
-		
-		L.geoJson(cycles).addTo(map);
-		L.geoJson(walks).addTo(map);
-		
-		// cycles style
-		const cyclesStyle = {
-				color: '#F4420B',
+
+		// Add activities layer to the map
+		L.geoJson(activities).addTo(map);
+		//L.geoJson(walks).addTo(map);
+
+		// Get colour depending on the activity type
+    	function getColor(d) {
+      		return d = cycle ? '#F4420B' :
+        		d = hiking ? '#F5B027';
+   		 }
+
+    	// Styling function for the activity layer, color depends on feature.properties.type property
+    	function style(feature) {
+      		return {
+        		color: getColor(feature.properties.type),
         		weight: 4,
-        		opacity: 1
-		};
+        		opacity: 1,
+      			};
+    	}
+
+
 		
-		// walks style
-		const walksStyle = {
-				color: '#F5B027',
-        		weight: 4,
-        		opacity: 1
-		};
+		
+		
+		// Cycles style
+		//const cyclesStyle = {
+			//	color: '#F4420B',
+        	//	weight: 4,
+        	//	opacity: 1
+		//};
+		
+		// Walks style
+		//const walksStyle = {
+		//		color: '#F5B027',
+        //		weight: 4,
+        //		opacity: 1
+		//};
 		
 		// adding cycles and walks layers to the map
-    	L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
-		L.geoJson(walks, { style: walksStyle }).addTo(map);
+		//L.geoJson(activities, { style: cyclesStyle }).addTo(map);
+    	//L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
+		//L.geoJson(walks, { style: walksStyle }).addTo(map);
 
 
 //         Look at https://leafletjs.com/examples/choropleth/
