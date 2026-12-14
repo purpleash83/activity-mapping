@@ -140,7 +140,7 @@
    		 }
 
     	// Styling function for the activity layer, color depends on feature.properties.type property
-    	function cyclesStyle(feature) {
+    	function activitiesStyle(feature) {
       		return {
         		color: getColor(feature.properties.type),
         		weight: 4,
@@ -167,7 +167,7 @@
 		//};
 		
 		// adding cycles and walks layers to the map
-		L.geoJson(activities, { style: cyclesStyle }).addTo(map);
+		L.geoJson(activities, { style: activitiesStyle }).addTo(map);
     	//L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
 		//L.geoJson(walks, { style: walksStyle }).addTo(map);
 
