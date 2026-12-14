@@ -200,14 +200,12 @@
         // Highlight style for mouseover
         const highlightStyle = {
         	weight: 7,
-			color: '#666',
 			opacity: 1
         };
 
         // Default style for mouseout
         const defaultStyle = {
             weight: 4,
-			color: '#666',
         	opacity: 1
         };
 		
@@ -222,26 +220,26 @@
         }
 		
         // Bind popup and event listeners to each feature
-        function onActivityMappingFeature(feature, layer) {
+        //function onActivityMappingFeature(feature, layer) {
             // Bind popup with sytling  
-            const props = feature.properties;
-            layer.bindPopup(
-				 `
-                <b>Activity name: </b> ${props.name}<br>
-                <b>Activity type: </b> ${props.type}<br>
-				<b>Date: </b> ${props.date}<br>
-            	`
-				{
-                	className: "customPopupStyle1",
-                	maxWidth: 400
-				}
-			);
+            //const props = feature.properties;
+            //layer.bindPopup(
+				// `
+               // <b>Activity name: </b> ${props.name}<br>
+                //<b>Activity type: </b> ${props.type}<br>
+				//<b>Date: </b> ${props.date}<br>
+            	//`
+			//	{
+                //	className: "customPopupStyle1",
+                //	maxWidth: 400
+				//}
+			//);
 
             // Bind event listeners
-            layer.on("mouseover", handleMouseOver);
-            layer.on("mouseout", handleMouseOut);
+            //layer.on("mouseover", handleMouseOver);
+            //layer.on("mouseout", handleMouseOut);
                 
-        }
+       // }
 
 
 		
