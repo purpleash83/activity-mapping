@@ -158,27 +158,27 @@
 		
     // adding interaction
     // the states highlighted visually when they are hovered with a mouse, defining an event listener for layer mouseover event
-    function highlightFeature(e) {
-      var layer = e.target;
+    //function highlightFeature(e) {
+    //  var layer = e.target;
 
-      layer.setStyle({
-        weight: 7,
-        color: '#666',
-        dashArray: '',
+     // layer.setStyle({
+     //   weight: 7,
+     //   color: '#666',
+     //   dashArray: '',
 
-      });
+     // });
 
-      layer.bringToFront();
+     // layer.bringToFront();
 
-      //info.update(layer.feature.properties);
-    }
+    //  //info.update(layer.feature.properties);
+    //}
 
 
     // defining what happens on mouseout, geojson.resetStyle method will reset the layer style to its default state
-    function resetHighlight(e) {
-      geojson.resetStyle(e.target);
-      info.update();
-    }
+    //function resetHighlight(e) {
+     // geojson.resetStyle(e.target);
+     // info.update();
+   // }
 
     //var geojson;
     // our listeners
@@ -186,9 +186,9 @@
 
 
     // Zoom to the extent of the GeoJSON layer
-    //function zoomToFeature(e) {
-    //  map.fitBounds(e.target.getBounds());
-   // }
+    function zoomToFeature(e) {
+    	map.fitBounds(e.target.getBounds());
+    }
 
 
 
