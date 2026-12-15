@@ -130,7 +130,7 @@
         	marker.addTo(map);
 
 		// Add activities layer to the map
-		L.geoJSON(activities).addTo(map);
+		L.geoJSON(activities_polylines).addTo(map);
 		//L.geoJson(walks).addTo(map);
 
 		// Get colour depending on the activity type
@@ -174,7 +174,7 @@
 		//};
 		
 		// adding cycles and walks layers to the map
-		L.geoJSON(activities { 
+		L.geoJSON(activities_polylines { 
 			style: style 
 		}).addTo(map);
 		
