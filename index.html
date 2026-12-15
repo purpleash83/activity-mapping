@@ -49,8 +49,8 @@
 	
 
 
-	//<script src="cycles.js"></script>
-	//<script src="walks.js"></script>
+	<script src="cycles.js"></script>
+	<script src="walks.js"></script>
 	
 	<script src="activities_polylines.js"></script>
 	
@@ -132,7 +132,7 @@
 
 		// Add activities_polylines layer to the map
 		L.geoJson(activities_polylines).addTo(map);
-		//L.geoJson(walks).addTo(map);
+
 
 		// Get colour depending on the activity type
     	function getColor(d) {
@@ -182,8 +182,6 @@
     	//L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
 		//L.geoJson(walks, { style: walksStyle }).addTo(map);
 
-
-//         Look at https://leafletjs.com/examples/choropleth/
 
 
 		
