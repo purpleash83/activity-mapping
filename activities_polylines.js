@@ -1,6 +1,6 @@
-var activities = [{
+var activities_polylines = [{
 "type": "FeatureCollection",
-"name": "activities",
+"name": "activities_polylines",
 "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
 "features": [
   
