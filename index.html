@@ -130,23 +130,23 @@
         	marker.addTo(map);
 
 		// Add activities layer to the map
-		L.geoJson(activities).addTo(map);
+		L.geoJSON(activities).addTo(map);
 		//L.geoJson(walks).addTo(map);
 
 		// Get colour depending on the activity type
-    	//function getColor(d) {
-      		//return d == cycling ? '#F4420B' :
-        //		   d == hiking ? '#F5B027';
-   		// }
+    	function getColor(d) {
+      		return d == cycling ? '#F4420B' :
+        		   d == hiking ? '#F5B027';
+   		}
 
     	// Styling function for the activity layer, color depends on feature.properties.type property
-    	//function style(feature) {
-      	//	return {
-        //		color: getColor(feature.properties.type),
-        //		weight: 4,
-        //		opacity: 1,
-      	//		};
-    	//}
+    	function style(feature) {
+      		return {
+        		color: getColor(feature.properties.type),
+        		weight: 4,
+        		opacity: 1,
+      			};
+    	}
 
 		//new GeoJSON(activities, {
 		//	style(feature) {
@@ -174,7 +174,10 @@
 		//};
 		
 		// adding cycles and walks layers to the map
-		//L.geoJson(activities).addTo(map);
+		L.geoJSON(activities { 
+			style: style 
+		}).addTo(map);
+		
     	//L.geoJson(cycles, { style: cyclesStyle }).addTo(map);
 		//L.geoJson(walks, { style: walksStyle }).addTo(map);
 
