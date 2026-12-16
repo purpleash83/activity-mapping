@@ -112,27 +112,27 @@
 
 
 		// Get colour depending on the activity type
-    	//function getColor(d) {
-      	//	return d == cycling ? '#F4420B' :
-        //		   d == hiking ? '#F5B027';
-   		//}
+    	function getColor(d) {
+      		return d == cycling ? '#F4420B' :
+        		   d == hiking ? '#F5B027';
+   		}
 
     	// Styling function for the activity layer, color depends on feature.properties.type property
-    	//function style(feature) {
-      	//	return {
-       // 		fillColor: getColor(feature.properties.type),
-        //		weight: 4,
-        //		opacity: 1,
-      	//		};
-    	//}
+    	function style(feature) {
+      		return {
+        		color: getColor(feature.properties.type),
+        		weight: 4,
+        		opacity: 1,
+      			};
+    	}
 
 		//new geoJSON(activities, {
 		//	style(feature) {
 		//		switch (feature.properties.type) {
-			//		case 'cycling': return {color: "#F4420B"};
-			//		case 'hiking':   return {color: "#F5B027"};
-			//	}	
-			//}
+		//			case 'cycling': return {color: "#F4420B"};
+		//			case 'hiking': return {color: "#F5B027"};
+		//		}	
+		//	}
 		//}).addTo(map);
 		
 		
