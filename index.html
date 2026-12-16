@@ -156,8 +156,8 @@
 		//	style: style 
 		//}).addTo(map);
 		
-    	L.geoJson(cycles).addTo(map);
-		L.geoJson(walks).addTo(map);
+    	L.geoJson(cycles, { style: cyclesStyle } ).addTo(map);
+		L.geoJson(walks, { style: walksStyle } ).addTo(map);
 		//L.geoJson(activities_polylines).addTo(map);
 
 
