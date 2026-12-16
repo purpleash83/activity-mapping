@@ -49,10 +49,10 @@
 	
 
 
-	//<script src="cycles.js"></script>
-	//<script src="walks.js"></script>
+	<script src="cycles.js"></script>
+	<script src="walks.js"></script>
 	
-	<script src="activities_polylines.js"></script>
+	//<script src="activities_polylines.js"></script>
 	
     <!-- ========================
     Core JS libraries
@@ -112,19 +112,19 @@
 
 
 		// Get colour depending on the activity type
-    	function getColor(d) {
-      		return d == cycling ? '#F4420B' :
-        		   d == hiking ? '#F5B027';
-   		}
+    	//function getColor(d) {
+      	//	return d == cycling ? '#F4420B' :
+        //		   d == hiking ? '#F5B027';
+   		//}
 
     	// Styling function for the activity layer, color depends on feature.properties.type property
-    	function style(feature) {
-      		return {
-        		color: getColor(feature.properties.type),
-        		weight: 4,
-        		opacity: 1
-      			};
-    	}
+    	//function style(feature) {
+      	//	return {
+        //		color: getColor(feature.properties.type),
+        //		weight: 4,
+        //		opacity: 1
+      	//		};
+    	//}
 
 		//new geoJSON(activities, {
 		//	style(feature) {
@@ -138,26 +138,26 @@
 		
 		
 		// Cycles style
-		//const cyclesStyle = {
-			//	color: '#F4420B',
-        	//	weight: 4,
-        	//	opacity: 1
-		//};
+		const cyclesStyle = {
+				color: '#F4420B',
+        		weight: 4,
+        		opacity: 1
+		};
 		
 		// Walks style
-		//const walksStyle = {
-		//		color: '#F5B027',
-        //		weight: 4,
-        //		opacity: 1
-		//};
+		const walksStyle = {
+				color: '#F5B027',
+        		weight: 4,
+        		opacity: 1
+		};
 		
 		// adding cycles and walks layers to the map
-		L.geoJson(activities_polylines, { 
-			style: style 
-		}).addTo(map);
+		//L.geoJson(activities_polylines, { 
+		//	style: style 
+		//}).addTo(map);
 		
-    	//L.geoJson(cycles).addTo(map);
-		//L.geoJson(walks).addTo(map);
+    	L.geoJson(cycles).addTo(map);
+		L.geoJson(walks).addTo(map);
 		//L.geoJson(activities_polylines).addTo(map);
 
 
