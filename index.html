@@ -173,7 +173,7 @@
       				mouseover(e) {
         				const target = e.target;
         					target.setStyle(highlightStyle);
-        					//if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+        					if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
          						 target.bringToFront();
         					}
       				},
@@ -185,90 +185,19 @@
 		}).addTo(map);
 		
 		
-    // Adding interaction
-    // Cyckes and walks highlighted visually when they are hovered with a mouse, defining an event listener for layer mouseover event
-    //function highlightFeature(e) {
-      //var layer = e.target;
-     	//layer.setStyle({
-    	//weight: 7,
-       // color: '#666'
-      //});
-     //layer.bringToFront();
-	 //info.update(layer.feature.properties);
-	//}
-
-
-    // defining what happens on mouseout, geojson.resetStyle method will reset the layer style to its default state
-   // function resetHighlight(e) {
-   //   geojson.resetStyle(e.target);
-      //info.update();
-  //  }
-
-    //var geojson;
-    // our listeners
-   // geojson = L.geoJson(FGM_prevelance);
 
 
     // Zoom to the extent of the GeoJSON layer
     //function zoomToFeature(e) {
-   //	map.fitBounds(e.target.getBounds());
+   	//	map.fitBounds(e.target.getBounds());
     //}
 
-
-
-
-
-
-		
-		// Adding interaction - highlight feature when hovered over
-		//polyLine.on('mouseover', function(e) {
-    		//var layer = e.target;
-
-			//layer.setStyle({
-				//weight: 5,
-				//color: '#666',
-				//dashArray: '',
-				//fillOpacity: 0.7
-			//});
-
-			//layer.bringToFront();
-		//}
-		
-		// Reset the layer style to its default state
-		//function resetHighlight(e) {
-		//	geojson.resetStyle(e.target);
-		//}
 
 		// Popup box style options
         //const customPopupOptions1 = {
           //  className: "customPopupStyle1"
         //};
 
-
-
-
-		
-        // Highlight style for mouseover
-        //const highlightStyle = {
-        //	weight: 7,
-		//	opacity: 1
-       // };
-
-        // Default style for mouseout
-       // const defaultStyle = {
-        //    weight: 4,
-       // 	opacity: 1
-       // };
-		
-        // Handle mouseover
-      //  function handleMouseOver(e) {
-       //     e.target.setStyle(highlightStyle);
-       // }
-
-        // Handle mouseout
-       // function handleMouseOut(e) {
-       //     e.target.setStyle(defaultStyle);
-       // }
 		
         // Bind popup and event listeners to each feature
         //function onActivityMappingFeature(feature, layer) {
