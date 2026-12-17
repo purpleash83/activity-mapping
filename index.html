@@ -164,7 +164,7 @@
 
 
 
-		const highlightStyle = { color: '#ff3b30', weight: 6, opacity: 1 };
+		const highlightStyle = { color: '#30eaff', weight: 6, opacity: 1 };
 		
 		const linesLayer = L.geoJSON(cycles, {
   			style: cyclesStyle,
@@ -173,7 +173,7 @@
       				mouseover(e) {
         				const target = e.target;
         					target.setStyle(highlightStyle);
-        					if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+        					//if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
          						 target.bringToFront();
         					}
       				},
