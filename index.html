@@ -150,6 +150,28 @@
         		weight: 4,
         		opacity: 1
 		};
+
+
+		//const highlightStyle = { color: '#ff3b30', weight: 6, opacity: 1 };
+
+		//const linesLayer = L.geoJSON(lineGeoJson, {
+  		//	style: defaultStyle,
+  		//	onEachFeature(feature, layer) {
+    	//		layer.on({
+      	//			mouseover(e) {
+        //				const target = e.target;
+        //					target.setStyle(highlightStyle);
+        //					if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+         //						 target.bringToFront();
+        //					}
+      		//		},
+      		//		mouseout(e) {
+        	//			linesLayer.resetStyle(e.target);
+      		//		}
+    		//	});
+  			//}
+		//}).addTo(map);
+		
 		
 		// adding cycles and walks layers to the map
 		//L.geoJson(activities_polylines, { 
@@ -166,15 +188,12 @@
     // Cyckes and walks highlighted visually when they are hovered with a mouse, defining an event listener for layer mouseover event
     function highlightFeature(e) {
       var layer = e.target;
-
-     layer.setStyle({
+     	layer.setStyle({
     	weight: 7,
         color: '#666'
       });
-
      layer.bringToFront();
-
-      //info.update(layer.feature.properties);
+	 info.update(layer.feature.properties);
 	}
 
 
