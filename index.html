@@ -238,26 +238,25 @@
 
 		
         // Bind popup and event listeners to each feature
-        //function onActivityMappingFeature(feature, layer) {
+        function onActivityMappingFeature(feature, layer) {
             // Bind popup with sytling  
-            //const props = feature.properties;
-            //layer.bindPopup(
-				// `
-               // <b>Activity name: </b> ${props.name}<br>
-                //<b>Activity type: </b> ${props.type}<br>
-				//<b>Date: </b> ${props.date}<br>
-            	//`
-			//	{
-                //	className: "customPopupStyle1",
-                //	maxWidth: 400
-				//}
-			//);
+            const props = feature.properties;
+            layer.bindPopup(
+				 `
+                <b>Activity name: </b> ${props.name}<br>
+                <b>Activity type: </b> ${props.type}<br>
+				<b>Date: </b> ${props.date}<br>
+            	`
+				{
+                	className: "customPopupStyle1",
+                	maxWidth: 400
+				}
+			);
 
             // Bind event listeners
-            //layer.on("mouseover", handleMouseOver);
-            //layer.on("mouseout", handleMouseOut);
-                
-       // }
+            layer.on("mouseover", handleMouseOver);
+            layer.on("mouseout", handleMouseOut);
+            }
 
 
 		
